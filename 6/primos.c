@@ -93,6 +93,10 @@ int main(void){
                 continue;
             }
 
+            if(i == 219){
+                printf("Abacate e pera");
+            }
+
             carry /= crr_primo->value; 
 
             Node *crr_dec_primos = dec_primos.head;
@@ -102,10 +106,27 @@ int main(void){
             {
                 unsigned short int fator = crr_dec_primos->value * crr_primo->value;
 
-                if(fator > dec_primos.tail->value && fator < i+1){
+                // ERRO: fator > dec_primos.tail->value não deixa adicionar divisores menores do que o ultimo que está na lista
+                // ver outra forma de deixar a lista igual um set
+
+                
+                Node *crr_dec_uniq = dec_primos.head;
+                int count = 0;
+                while (crr_dec_uniq != NULL && fator < i+1)
+                {
+                    if(crr_dec_uniq->value == fator){
+                        count++;
+                    }
+                    
+                    crr_dec_uniq = crr_dec_uniq->next;
+                }
+
+                if(count == 0){
                     ladd(&dec_primos, fator);
                     sum_multiples[i] += fator;
                 }
+                    
+                
 
                 crr_dec_primos = crr_dec_primos->next;
                 original_length--;
